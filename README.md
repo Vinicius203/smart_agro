@@ -69,7 +69,7 @@ Para rodar este Gêmeo Digital na sua máquina, siga os passos abaixo. Você pre
 **1. Instale as dependências:**
 
 ```bash
-pip install flask paho-mqtt
+pip install -r requirements.txt
 ```
 
 **2. Inicie o Coletor de Dados (Terminal 1):**
