@@ -64,7 +64,7 @@ smartagro/
 
 ## ⚙️ Como Executar (Ambiente de Desenvolvimento)
 
-Para rodar este Gêmeo Digital na sua máquina, siga os passos abaixo. Você precisará de 3 terminais abertos simultaneamente.
+Para rodar essa aplicação na sua máquina, siga os passos abaixo. Você precisará de 3 terminais abertos simultaneamente.
 
 **1. Instale as dependências:**
 
