@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartAgro | Dashboard IoT</title>
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+    
+    <header>
+        <h1>🌱 SmartAgro - Dashboard</h1>
+        <button id="btn-voltar" class="hidden" onclick="voltarParaEstufas()" aria-label="Voltar para seleção">
+            ⬅ Voltar
+        </button>
+    </header>
+
+    <main>
+        <section id="painel-geral-section">
+            <h2>Resumo Operacional da Fazenda</h2>
+            <div class="painel-grid">
+                <div class="painel-card indicador-verde">
+                    <h4>Total de Estufas</h4>
+                    <p id="kpi-estufas">-</p>
+                </div>
+                <div class="painel-card indicador-azul">
+                    <h4>Total de Caixas</h4>
+                    <p id="kpi-caixas">-</p>
+                </div>
+                <div class="painel-card">
+                    <h4>Média de Temperatura</h4>
+                    <p id="kpi-temp">-</p>
+                </div>
+                <div class="painel-card">
+                    <h4>Média de Umidade</h4>
+                    <p id="kpi-umid">-</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="estufas-section">
+            <h2>Selecione uma Estufa</h2>
+            <div id="estufas-container" class="cards-grid"></div>
+        </section>
+
+        <section id="caixas-section" class="hidden">
+            <h2 id="titulo-caixas">Caixas da Estufa</h2>
+            <div id="caixas-container" class="cards-grid"></div>
+        </section>
+
+        <section id="graficos-section" class="hidden">
+            
+            <div class="header-graficos">
+                <h2 id="titulo-graficos">Monitoramento em Tempo Real</h2>
+                <button id="btn-exportar" onclick="exportarDadosCSV()" title="Baixar histórico em CSV">
+                    📥 Exportar Relatório (Excel/CSV)
+                </button>
+            </div>
+
+            <div class="metricas-caixa">
+                <div class="metrica-badge">
+                    <span class="metrica-icone" aria-hidden="true">💧</span>
+                    <div class="metrica-info">
+                        <span class="metrica-label">Água Consumida (Total)</span>
+                        <strong id="indicador-agua-total">Calculando ...</strong>
+                    </div>
+                </div>
+                <div class="metrica-badge">
+                    <span class="metrica-icone" aria-hidden="true">⏱️</span>
+                    <div class="metrica-info">
+                        <span class="metrica-label">Consumo (Última Hora)</span>
+                        <strong id="indicador-agua-hora">Calculando ...</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="painel-controles">
+                <h3>🎛️ Painel de Operação Manual</h3>
+                <div class="controles-grid">
+                    
+                    <div class="controle-card">
+                        <span class="controle-titulo">💧 Bomba de Gotejamento</span>
+                        <div class="botoes-grupo" id="grupo-gotejamento">
+                            <button class="btn-override ativo" onclick="enviarComando('gotejamento', 'AUTO')">AUTO</button>
+                            <button class="btn-override" onclick="enviarComando('gotejamento', 'ON')">ON</button>
+                            <button class="btn-override" onclick="enviarComando('gotejamento', 'OFF')">OFF</button>
+                        </div>
+                    </div>
+
+                    <div class="controle-card">
+                        <span class="controle-titulo">🌬️ Climatização (Vento/Resfriamento)</span>
+                        <div class="botoes-grupo" id="grupo-clima">
+                            <button class="btn-override ativo" onclick="enviarComando('clima', 'AUTO')">AUTO</button>
+                            <button class="btn-override" onclick="enviarComando('clima', 'ON')">ON</button>
+                            <button class="btn-override" onclick="enviarComando('clima', 'OFF')">OFF</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            
+            <div id="banner-alerta" class="hidden" aria-live="assertive">
+                ⚠️ ATENÇÃO: A cultura atual está fora dos limites ideais!
+            </div>
+            
+            <div class="charts-grid">
+                <div class="chart-card"><canvas id="chart-temperatura"></canvas></div>
+                <div class="chart-card"><canvas id="chart-umidade"></canvas></div>
+                <div class="chart-card"><canvas id="chart-clima"></canvas></div>
+                <div class="chart-card"><canvas id="chart-gotejamento"></canvas></div>          
+            </div>
+            
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
