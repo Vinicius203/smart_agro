@@ -33,32 +33,32 @@ O projeto é dividido em um motor de simulação IoT e um Servidor Web, interlig
 
 ## 📂 Estrutura do Projeto
 
-\`\`\`text
+```text
 smartagro/
 │
-├── database/ # Armazena o banco SQLite (criado automaticamente)
-│ └── agro_data.db
+├── database/               # Armazena o banco SQLite (criado automaticamente)
+│   └── agro_data.db
 │
-├── iot/ # Motor de Simulação e IoT
-│ ├── models/ # Classes de Domínio
-│ │ ├── caixa.py # Matemática biológica das plantas e atuadores
-│ │ └── estufa.py # Agrupador de caixas
-│ ├── mqtt/ # Camada de Comunicação
-│ │ └── publicador.py # Publica telemetria e escuta comandos web (bidirecional)
-│ ├── config.py # Dicionários de botânica e credenciais MQTT
-│ ├── coletor.py # Assina os tópicos e grava no SQLite
-│ └── mqtt_simulador.py # Main: Loop infinito que dá vida à fazenda
+├── iot/                    # Motor de Simulação e IoT
+│   ├── models/             # Classes de Domínio
+│   │   ├── caixa.py        # Matemática biológica das plantas e atuadores
+│   │   └── estufa.py       # Agrupador de caixas
+│   ├── mqtt/               # Camada de Comunicação
+│   │   └── publicador.py   # Publica telemetria e escuta comandos web (bidirecional)
+│   ├── config.py           # Dicionários de botânica e credenciais MQTT
+│   ├── coletor.py          # Assina os tópicos e grava no SQLite
+│   └── mqtt_simulador.py   # Main: Loop infinito que dá vida à fazenda
 │
-├── web/ # Interface e Backend API
-│ ├── static/  
-│ │ ├── css/style.css # Estilização profissional e animações
-│ │ └── js/main.js # Lógica SPA, Chart.js e Radar de Alertas
-│ ├── templates/  
-│ │ └── index.html # Estrutura HTML5 Semântica
-│ └── app.py # Servidor Flask (Rotas Web e APIs de Dados)
+├── web/                    # Interface e Backend API
+│   ├── static/
+│   │   ├── css/style.css   # Estilização profissional e animações
+│   │   └── js/main.js      # Lógica SPA, Chart.js e Radar de Alertas
+│   ├── templates/
+│   │   └── index.html      # Estrutura HTML5 Semântica
+│   └── app.py              # Servidor Flask (Rotas Web e APIs de Dados)
 │
 └── README.md
-\`\`\`
+```
 
 ---
 
@@ -67,29 +67,33 @@ smartagro/
 Para rodar este Gêmeo Digital na sua máquina, siga os passos abaixo. Você precisará de 3 terminais abertos simultaneamente.
 
 **1. Instale as dependências:**
-\`\`\`bash
+
+```bash
 pip install flask paho-mqtt
-\`\`\`
+```
 
 **2. Inicie o Coletor de Dados (Terminal 1):**
 _Ele criará o banco de dados e ficará escutando o broker._
-\`\`\`bash
+
+```bash
 python -m iot.coletor
-\`\`\`
+```
 
 **3. Ligue os Motores da Fazenda Virtual (Terminal 2):**
 _O simulador começará a injetar telemetria e aplicar a matemática das plantas._
-\`\`\`bash
+
+```bash
 python -m iot.mqtt_simulador
-\`\`\`
+```
 
 **4. Suba o Servidor Web Dashboard (Terminal 3):**
 _A ponte final entre o banco de dados, o operador e as estufas._
-\`\`\`bash
-python web/app.py
-\`\`\`
 
-Acesse **\`http://127.0.0.1:5000\`** no seu navegador para operar o sistema.
+```bash
+python web/app.py
+```
+
+Acesse **`http://127.0.0.1:5000`** no seu navegador para operar o sistema.
 
 ---
 
