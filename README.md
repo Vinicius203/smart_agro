@@ -5,7 +5,7 @@
 ![Flask](https://img.shields.io/badge/Flask-Backend-lightgrey)
 ![MQTT](https://img.shields.io/badge/MQTT-HiveMQ-orange)
 
-O **SmartAgro** é um projeto completo de engenharia de software focado em Internet das Coisas (IoT). Ele simula o comportamento biológico de diferentes culturas agrícolas e aplica o conceito de **Gêmeo Digital (Digital Twin)** combinado com um painel **SCADA** de controle bidirecional em tempo real.
+O **SmartAgro** é um projeto completo de engenharia de software focado em Internet das Coisas (IoT). Ele simula o comportamento biológico de diferentes culturas agrícolas, além de realizar o monitoramento das mesmas em um painel **SCADA** de controle bidirecional em tempo real.
 
 ---
 
